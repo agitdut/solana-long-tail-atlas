@@ -7,8 +7,8 @@
 **Project name:** Solana Long-Tail Atlas
 **One-liner:** An exploratory atlas of Solana's long tail that shows where sampled liquidity sits — and labels exactly how the sample can mislead you.
 
-**Live demo:** TODO (static deployment of `public/`)
-**Public GitHub repo:** TODO
+**Live demo:** https://agitdut.github.io/solana-long-tail-atlas/
+**Public GitHub repo:** https://github.com/agitdut/solana-long-tail-atlas
 **Demo video (under 3 minutes):** TODO (local file: `docs/demo.mp4`)
 
 ## Description
@@ -57,10 +57,10 @@ Stratified sample, not a census; ranked lists over-represent active/large pools;
 
 ## Pre-submit checklist
 
-- [ ] User approves public repo name/visibility and push
-- [ ] Deploy `public/` and verify the live URL logged out
-- [ ] Decide whether to refresh the snapshot immediately before deployment
+- [x] User approves public repo name/visibility and push
+- [x] Deploy `public/` and verify the live URL logged out
+- [x] Keep the current snapshot so screenshots and video stay consistent
 - [ ] Upload `docs/demo.mp4` to YouTube/Loom/X and verify anyone with the link can view it
-- [ ] Replace every TODO above; confirm build dates
+- [ ] Replace the video TODO above; build date confirmed as 11 December 2026
 - [ ] Re-check the live listing deadline, track, and submission fields immediately before submitting
-- [ ] Secret-scan the exact tree being pushed; confirm no `.env`
+- [x] Secret-scan the exact tree being pushed; confirm no `.env`

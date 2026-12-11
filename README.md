@@ -10,6 +10,9 @@ It deliberately does **not** score pools, issue verdicts, recommend trades, or l
 
 Built as a new project on **11 December 2026**, during the Long Tail hackathon, for the Analytics, Data & Media track.
 
+- **Live demo:** https://agitdut.github.io/solana-long-tail-atlas/
+- **Repository:** https://github.com/agitdut/solana-long-tail-atlas
+
 ![Atlas hero and snapshot totals](docs/screenshots/01-hero.png)
 
 ## What this snapshot shows
@@ -49,7 +52,7 @@ Those numbers come with an important warning. The largest entry, UBF/SOL on Pump
 Requirements: Node.js 18+ (only for the optional refresh/test scripts) or any static file server. There is nothing to install.
 
 ```sh
-git clone <this-repository>
+git clone https://github.com/agitdut/solana-long-tail-atlas.git
 cd solana-long-tail-atlas
 npm run serve
 ```
