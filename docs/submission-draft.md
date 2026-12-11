@@ -35,7 +35,7 @@ Every request is scoped to the Solana network and every record is a Solana DEX p
 
 ## Built during the hackathon
 
-New project built for this track: sampling design and refresh pipeline, snapshot schema and methodology, findings engine, four charts, explorer and detail UI, responsive design, screenshots, and demo video. TODO before submitting: confirm the exact build dates to state here.
+New project built for this track on 11 December 2026, during the hackathon: sampling design and refresh pipeline, snapshot schema and methodology, findings engine, four charts, explorer and detail UI, responsive design, screenshots, and demo video.
 
 ## Limitations we disclose in the product
 

@@ -8,6 +8,8 @@ It deliberately does **not** score pools, issue verdicts, recommend trades, or l
 
 > Data by **CoinGecko API**. The committed snapshot was generated at **2026-12-11T06:37:32.517Z**. It is a timestamped cached snapshot, not a live or real-time feed.
 
+Built as a new project on **11 December 2026**, during the Long Tail hackathon, for the Analytics, Data & Media track.
+
 ![Atlas hero and snapshot totals](docs/screenshots/01-hero.png)
 
 ## What this snapshot shows
