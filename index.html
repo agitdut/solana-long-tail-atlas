@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solana Long-Tail Atlas — where liquidity thins out</title>
+  <meta name="description" content="An exploratory atlas of one stratified snapshot of Solana DEX pools: liquidity concentration, pool age, turnover, venue share and the long tail. Data by CoinGecko API. Not financial advice.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131410'/%3E%3Cpath d='M4 24h5V8H4zM12 24h5V13h-5zM20 24h3v-6h-3zM26 24h2v-3h-2z' fill='%23c8f169'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#explorer">Skip to the pool explorer</a>
+
+  <header class="masthead">
+    <a class="wordmark" href="#top" aria-label="Solana Long-Tail Atlas, back to top">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>SOLANA&nbsp;LONG-TAIL&nbsp;ATLAS</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#findings">Findings</a>
+      <a href="#charts">Charts</a>
+      <a href="#explorer">Explorer</a>
+      <a href="#methodology">Methodology</a>
+    </nav>
+    <p class="masthead-note">Analytics · Data · Media</p>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> A field guide to one Solana snapshot</p>
+        <h1 id="hero-title">In this snapshot,<br><em>a few pools</em><br>hold the money.</h1>
+        <p class="lede">
+          This atlas maps one stratified snapshot of Solana DEX pools — where the sampled
+          reserves sit, how old the sampled pools are, which venues hold the sampled
+          depth, and how hard its long tail churns. Every share and total on this page
+          describes that sample, not Solana as a whole. No scores,
+          no picks, no verdicts: just the shape of a stratified sample, drawn from the data — with its seams labelled.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#charts">Read the charts</a>
+          <a class="button button-ghost" href="#explorer">Explore the sampled pools</a>
+        </div>
+      </div>
+
+      <aside class="snapshot-card" aria-label="Snapshot information">
+        <p class="card-label">Snapshot</p>
+        <p class="snapshot-when" id="snapshot-when">Loading snapshot…</p>
+        <dl class="snapshot-meta">
+          <div><dt>Network</dt><dd id="snapshot-network">—</dd></div>
+          <div><dt>Pools mapped</dt><dd id="snapshot-count">—</dd></div>
+          <div><dt>Source</dt><dd id="snapshot-source">CoinGecko API</dd></div>
+        </dl>
+        <div class="tail-glyph" id="tail-glyph" aria-hidden="true"></div>
+        <p class="glyph-caption" id="glyph-caption">Each bar will be one pool, deepest first.</p>
+        <p class="attribution">Data by <strong>CoinGecko API</strong></p>
+      </aside>
+    </section>
+
+    <!-- ============ STATE (loading / error) ============ -->
+    <section id="state" class="state" role="status" aria-live="polite">
+      <div class="state-inner">
+        <p class="state-title" id="state-title">Drawing the atlas…</p>
+        <p class="state-body" id="state-body">Reading the local snapshot. Nothing leaves this page — no keys, no trackers, no live calls.</p>
+        <button class="button button-dark" id="state-retry" type="button" hidden>Try again</button>
+      </div>
+    </section>
+
+    <div id="app" hidden>
+      <!-- ============ KPI STRIP ============ -->
+      <section class="kpis" aria-label="Snapshot at a glance">
+        <div class="kpi"><p class="kpi-value" id="kpi-pools">—</p><p class="kpi-label">Pools in snapshot</p><p class="kpi-sub" id="kpi-pools-sub"></p></div>
+        <div class="kpi"><p class="kpi-value" id="kpi-reserve">—</p><p class="kpi-label">Sample reserves</p><p class="kpi-sub" id="kpi-reserve-sub"></p></div>
+        <div class="kpi"><p class="kpi-value" id="kpi-volume">—</p><p class="kpi-label">Sample volume, 24h</p><p class="kpi-sub" id="kpi-volume-sub"></p></div>
+        <div class="kpi"><p class="kpi-value" id="kpi-median">—</p><p class="kpi-label">Median sampled pool</p><p class="kpi-sub" id="kpi-median-sub"></p></div>
+        <div class="kpi"><p class="kpi-value" id="kpi-top10">—</p><p class="kpi-label">Sample held by top 10</p><p class="kpi-sub" id="kpi-top10-sub"></p></div>
+        <div class="kpi"><p class="kpi-value" id="kpi-dexes">—</p><p class="kpi-label">Venues in sample</p><p class="kpi-sub" id="kpi-dexes-sub"></p></div>
+      </section>
+
+      <!-- ============ FINDINGS ============ -->
+      <section id="findings" class="section" aria-labelledby="findings-title">
+        <div class="section-head">
+          <p class="section-no">01</p>
+          <div>
+            <h2 id="findings-title">Four things this snapshot says</h2>
+            <p class="section-intro">Every number below is computed in your browser from the snapshot file — reload with a fresher snapshot and the story rewrites itself.</p>
+          </div>
+        </div>
+        <div class="findings" id="findings-grid"></div>
+      </section>
+
+      <!-- ============ CHARTS ============ -->
+      <section id="charts" class="section section-ink" aria-labelledby="charts-title">
+        <div class="section-head">
+          <p class="section-no">02</p>
+          <div>
+            <h2 id="charts-title">The shape of the tail</h2>
+            <p class="section-intro">Four hand-drawn views of the same sampled pools — every share below is a share of this snapshot. Hover or focus a mark for its numbers; click a dot in the scatter to open that pool.</p>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <figure class="chart-card chart-wide">
+            <figcaption>
+              <h3>Concentration curve</h3>
+              <p id="chart-concentration-note">Sampled pools ranked deepest first; the line is their cumulative share of reserves in this sample. The flatter the right side, the longer — and emptier — this sample&rsquo;s tail.</p>
+            </figcaption>
+            <div class="chart" id="chart-concentration"></div>
+          </figure>
+
+          <figure class="chart-card">
+            <figcaption>
+              <h3>How deep is a sampled pool?</h3>
+              <p id="chart-distribution-note">Sampled pool count by reserve size, on log buckets. Each step right is roughly ten times the liquidity. The bumps are partly the sampling lists talking — see methodology.</p>
+            </figcaption>
+            <div class="chart" id="chart-distribution"></div>
+          </figure>
+
+          <figure class="chart-card">
+            <figcaption>
+              <div class="chart-title-row">
+                <h3>Who holds the sampled depth?</h3>
+                <div class="segmented" role="group" aria-label="DEX share measure">
+                  <button type="button" data-dex-measure="reserve" aria-pressed="true">Reserves</button>
+                  <button type="button" data-dex-measure="volume" aria-pressed="false">Volume</button>
+                  <button type="button" data-dex-measure="pools" aria-pressed="false">Pools</button>
+                </div>
+              </div>
+              <p id="chart-dex-note">Share of this snapshot by DEX venue. Within a sample, a venue can host most of the pools and almost none of the money — switch the measure and watch the ranking flip.</p>
+            </figcaption>
+            <div class="chart" id="chart-dex"></div>
+          </figure>
+
+          <figure class="chart-card chart-wide">
+            <figcaption>
+              <h3>Age against depth</h3>
+              <p id="chart-scatter-note">One dot per sampled pool with an age and reserves. Right is older, up is deeper (both log scales); warmer dots churn harder — more 24h volume per dollar of reserves. Grey dots are dust reserves, where turnover is deliberately left blank.</p>
+            </figcaption>
+            <div class="chart" id="chart-scatter"></div>
+            <div class="scatter-legend" aria-hidden="true">
+              <span>Turnover 24h</span>
+              <span class="legend-ramp"></span>
+              <span>quiet → churning</span>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ EXPLORER ============ -->
+      <section id="explorer" class="section" aria-labelledby="explorer-title">
+        <div class="section-head">
+          <p class="section-no">03</p>
+          <div>
+            <h2 id="explorer-title">Pool explorer</h2>
+            <p class="section-intro">Filter the snapshot, not the market. What you see is exactly what the snapshot contains — see <a href="#methodology">methodology</a> for what that leaves out.</p>
+          </div>
+        </div>
+
+        <form class="controls" id="controls" aria-label="Filter pools">
+          <div class="control control-search">
+            <label for="f-search">Search</label>
+            <input id="f-search" type="search" placeholder="Symbol, pool name, DEX or address…" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="control">
+            <label for="f-dex">DEX</label>
+            <select id="f-dex"><option value="">All venues</option></select>
+          </div>
+          <div class="control">
+            <label for="f-source">Snapshot list</label>
+            <select id="f-source"><option value="">All lists</option></select>
+          </div>
+          <div class="control">
+            <label for="f-age">Pool age</label>
+            <select id="f-age">
+              <option value="">Any age</option>
+              <option value="day">Under 24 hours</option>
+              <option value="week">1–7 days</option>
+              <option value="month">7–30 days</option>
+              <option value="old">Over 30 days</option>
+              <option value="unknown">Age unknown</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="f-sort">Sort by</label>
+            <select id="f-sort">
+              <option value="reserve-desc">Reserves, deepest first</option>
+              <option value="reserve-asc">Reserves, thinnest first</option>
+              <option value="volume-desc">Volume 24h</option>
+              <option value="turnover-desc">Turnover 24h</option>
+              <option value="age-asc">Newest first</option>
+              <option value="age-desc">Oldest first</option>
+              <option value="tx-desc">Transactions 24h</option>
+              <option value="change-desc">Price change 24h</option>
+            </select>
+          </div>
+          <div class="control control-range">
+            <label for="f-min">Minimum reserves <output id="f-min-out" for="f-min">any</output></label>
+            <input id="f-min" type="range" min="0" max="70" step="1" value="0"
+                   aria-describedby="f-min-hint">
+            <p class="control-hint" id="f-min-hint">Log scale, $0 to $10M+</p>
+          </div>
+          <div class="control control-actions">
+            <span class="control-label" id="view-label">View</span>
+            <div class="segmented segmented-light" role="group" aria-labelledby="view-label">
+              <button type="button" data-view="table" aria-pressed="true">Table</button>
+              <button type="button" data-view="cards" aria-pressed="false">Cards</button>
+            </div>
+            <button class="reset" id="f-reset" type="button">Reset filters</button>
+          </div>
+        </form>
+
+        <p class="results-line" id="results-line" role="status" aria-live="polite"></p>
+
+        <div id="results"></div>
+
+        <div class="more-row">
+          <button class="button button-ghost" id="show-more" type="button" hidden>Show more pools</button>
+        </div>
+      </section>
+
+      <!-- ============ METHODOLOGY ============ -->
+      <section id="methodology" class="section section-paper" aria-labelledby="methodology-title">
+        <div class="section-head">
+          <p class="section-no">04</p>
+          <div>
+            <h2 id="methodology-title">Methodology &amp; blind spots</h2>
+            <p class="section-intro">An atlas is only as honest as its legend. Here is how this one was drawn, and where it bends.</p>
+          </div>
+        </div>
+
+        <div class="method-grid">
+          <article class="method-card">
+            <h3>How the snapshot was built</h3>
+            <div id="methodology-body"><p>Loading methodology from the snapshot…</p></div>
+            <h4>Endpoints used <span class="endpoint-note">(query strings omitted)</span></h4>
+            <ul class="endpoint-list" id="endpoint-list"></ul>
+          </article>
+
+          <article class="method-card">
+            <h3>Read it with these biases in mind</h3>
+            <ul class="bias-list" id="bias-list">
+              <li><strong>It is a sample, not a census.</strong> The snapshot is assembled from the pool lists named in its own methodology, from one API. Pools that never surface on those lists — the very deepest tail — are under-counted by construction.</li>
+              <li><strong>Ranked lists flatter the head.</strong> Where a source list is ranked by depth or activity, it over-represents deep, busy pools — check the list names in the explorer before generalising to the full chain.</li>
+              <li><strong>Reserves are a moment, not a promise.</strong> Liquidity can be added or withdrawn in one transaction. A deep pool at snapshot time may be shallow by the time you read this.</li>
+              <li><strong>Volume can be manufactured.</strong> Wash trading and bot churn inflate 24h volume and turnover, especially in young pools. High turnover is an anomaly to investigate, not a sign of demand.</li>
+              <li><strong>Names and symbols are not identities.</strong> Anyone can mint a token with a familiar symbol. The address is the only identifier — which is why every pool card carries it.</li>
+              <li><strong>Missing fields stay missing.</strong> Where the API reports no age, market cap or trader count, this page shows a dash rather than inventing a number.</li>
+            </ul>
+          </article>
+
+          <article class="method-card">
+            <h3>Definitions</h3>
+            <dl class="definitions">
+              <div><dt>Reserves</dt><dd>USD value of liquidity in the pool at snapshot time.</dd></div>
+              <div><dt>Turnover 24h</dt><dd>24h volume divided by reserves. 1.0× means the pool traded its entire depth in a day. Left blank where reserves are dust, because dividing by dust invents monsters.</dd></div>
+              <div><dt>Age</dt><dd>Time between pool creation and the snapshot, where the API reports a creation time.</dd></div>
+              <div><dt>Top-10 share</dt><dd>Reserves of the ten deepest pools as a share of this sample — never a Solana-wide share.</dd></div>
+              <div><dt>Log scale</dt><dd>Each equal step multiplies by ten — the only way a $40 pool and a $40M pool fit on one chart.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <p class="footer-mark">SOLANA LONG-TAIL ATLAS</p>
+      <p id="footer-snapshot">A static, exploratory snapshot.</p>
+    </div>
+    <p class="disclaimer">
+      <strong>Not financial advice.</strong> This atlas is a descriptive analytics and media
+      project. It ranks nothing, recommends nothing, and labels no pool safe or unsafe.
+      Thin liquidity means prices move violently and exits may not exist — verify everything
+      on-chain before acting on any of it. Data by <strong>CoinGecko API</strong>.
+    </p>
+  </footer>
+
+  <!-- ============ DETAIL DRAWER ============ -->
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <p class="card-label" id="drawer-dex">Pool</p>
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close pool details">✕</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
